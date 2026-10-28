@@ -8,6 +8,7 @@ The folder =old_configs= contains configurations that I do not use anymore.
 * Other system settings
 - *Theme:* Adwaita Dark
 - *Icons:* [[https://github.com/shimmerproject/elementary-xfce][Elementary Xfce dark]]
+- *Cursor*: [[https://store.kde.org/p/999998][Hackneyed]]
 ** Fonts
 - *Sans:* Inter
 - *Monospace:* Iosevka
