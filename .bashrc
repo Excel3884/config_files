@@ -50,3 +50,28 @@ dlp () {
 export PATH="$HOME/.config/emacs/bin:$PATH"
 
 eval $(keychain --eval --quiet 2>/dev/null)
+
+eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv bash)"
+
+# >>> conda initialize >>>
+# !! Contents within this block are managed by 'conda init' !!
+__conda_setup="$('/home/angel/mambaforge/bin/conda' 'shell.bash' 'hook' 2> /dev/null)"
+if [ $? -eq 0 ]; then
+    eval "$__conda_setup"
+else
+    if [ -f "/home/angel/mambaforge/etc/profile.d/conda.sh" ]; then
+        . "/home/angel/mambaforge/etc/profile.d/conda.sh"
+    else
+        export PATH="/home/angel/mambaforge/bin:$PATH"
+    fi
+fi
+unset __conda_setup
+
+if [ -f "/home/angel/mambaforge/etc/profile.d/mamba.sh" ]; then
+    . "/home/angel/mambaforge/etc/profile.d/mamba.sh"
+fi
+# <<< conda initialize <<<
+
+
+# Created by `pipx` on 2026-09-17 11:22:10
+export PATH="$PATH:/home/angel/.local/bin"
