@@ -12,6 +12,3 @@ The folder =old_configs= contains configurations that I do not use anymore.
 ** Fonts
 - *Sans:* Inter
 - *Monospace:* Iosevka
-** Audio
-- [[https://github.com/wwmm/easyeffects][EasyEffects]]
-- [[https://gist.github.com/jtrv/47542c8be6345951802eebcf9dc7da31][Mic Configuration]]
