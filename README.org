@@ -3,9 +3,9 @@
 * Introduction
 This repository contains configuration files for various programs on Linux.
 
-The folder =config= contains program configurations under the =~/.config= folder.
+The folder =config= contains program configurations which are placed under the =~/.config= folder.
 
-The folder =home= contains program configurations under the home folder.
+The folder =home= contains program configurations which are placed under the home folder.
 
 The folder =old_configs= contains configurations for programs that I do not use anymore.
 
