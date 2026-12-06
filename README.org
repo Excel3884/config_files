@@ -3,7 +3,11 @@
 * Introduction
 This repository contains configuration files for various programs on Linux.
 
-The folder =old_configs= contains configurations that I do not use anymore.
+The folder =config= contains program configurations under the =~/.config= folder.
+
+The folder =home= contains program configurations under the home folder.
+
+The folder =old_configs= contains configurations for programs that I do not use anymore.
 
 * Other system settings
 - *Theme:* Adwaita Dark
