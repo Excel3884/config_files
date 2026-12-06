@@ -205,7 +205,7 @@ exec i3-config-wizard
 
 
 # Custom key bindings to launch programs
-bindsym Mod1+Shift+b exec --no-startup-id bindsym
+bindsym Mod1+Shift+b exec --no-startup-id helium
 bindsym Mod1+Shift+e exec --no-startup-id emacsclient -c -a vim
 bindsym Mod1+Shift+f exec --no-startup-id thunar
 

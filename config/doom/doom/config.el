@@ -258,9 +258,9 @@
         org-pomodoro-long-break-length 15
 
         ;; configure sounds for timeouts
-        org-pomodoro-finished-sound "~/config_files/doom/sounds/pomodo-sound-emacs.mp3"
-        org-pomodoro-short-break-sound "~/config_files/doom/sounds/pomodo-sound-emacs.mp3"
-        org-pomodoro-long-break-sound "~/config_files/doom/sounds/pomodo-sound-emacs.mp3"
+        org-pomodoro-finished-sound "sounds/pomodo-sound-emacs.mp3"
+        org-pomodoro-short-break-sound "sounds/pomodo-sound-emacs.mp3"
+        org-pomodoro-long-break-sound "sounds/pomodo-sound-emacs.mp3"
 
         ;; enable sound playback
         org-pomodoro-finished-sound-p t
