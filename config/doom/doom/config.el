@@ -302,5 +302,4 @@
 
 ;; VHDL Mode Settings
 (after! vhdl-mode
-  (setq vhdl-compiler "GHDL"
-        vhdl-upper-case-keywords t))
+  (setq vhdl-compiler "GHDL"))
