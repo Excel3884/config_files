@@ -99,8 +99,8 @@
 
 
 ;; Change splash screen image
-(setq fancy-splash-image (concat doom-user-dir "images/doomEmacsRouge_scaled.svg"))
-(setq +doom-dashboard-banner-padding '(2 . 2) )
+;; (setq fancy-splash-image (concat doom-user-dir "images/doomEmacsRouge_scaled.svg"))
+;; (setq +doom-dashboard-banner-padding '(2 . 2) )
 
 ;; Org settings
 (setq deft-directory "~/Nextcloud/org/"
