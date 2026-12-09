@@ -330,9 +330,13 @@
 (require 'elfeed-goodies)
 (elfeed-goodies/setup)
 (setq elfeed-goodies/entry-pane-size 0.5)
-;; keybinding
+;; keybindings
+;; open elfeed
 (map! :leader
        :desc "Open elfeed" "e r" #'elfeed)
+(map! :leader
+      :desc "Update feeds" "r u" #'elfeed-update)
+
 
 ;; feeds
 (after! elfeed
