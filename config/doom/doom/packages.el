@@ -66,3 +66,4 @@
 (package! centered-cursor-mode) ;; force cursor in the centre of the screen (disabled for now)
 (package! olivetti) ;; reading mode
 (package! fontaine) ;; switch between different fonts
+(package! elfeed-goodies) ;; extra features for elfeed (rss reader)

@@ -32,7 +32,8 @@
 ;; There are two ways to load a theme. Both assume the theme is installed and
 ;; available. You can either set `doom-theme' or manually load a theme with the
 ;; `load-theme' function. This is the default:
-(setq doom-theme 'doom-one)
+;; (setq doom-theme 'doom-one)
+(setq doom-theme 'doom-ir-black-soft)
 ; (setq doom-theme 'compline)
 
 ;; This determines the style of line numbers in effect. If set to `nil', line
@@ -82,11 +83,14 @@
 
 ;; Custom configuration
 
-;; Set custom font
+;; =============
+;; Font Settings
+;; =============
 (setq doom-font (font-spec :family "Iosevka NF" :size 22))
 
-
-;; Evil mode setup (Inspired by Joshuablais)
+;; =========================================
+;; Evil Mode Setup (Inspired by Joshuablais)
+;; =========================================
 ;; Evil-escape sequence
 (setq-default evil-escape-key-sequence "jj")
 (setq-default evil-escape-delay 0.5)
@@ -97,12 +101,9 @@
 ;; Enable paste from system clipboard with C-v in insert mode
 (evil-define-key 'insert global-map (kbd "C-v") 'clipboard-yank)
 
-
-;; Change splash screen image
-;; (setq fancy-splash-image (concat doom-user-dir "images/doomEmacsRouge_scaled.svg"))
-;; (setq +doom-dashboard-banner-padding '(2 . 2) )
-
-;; Org settings
+;; ============
+;; Org Settings
+;; ============
 (setq deft-directory "~/Nextcloud/org/"
       deft-extensions '("org" "txt")
       deft-recursive t)
@@ -112,7 +113,11 @@
 (setq org-agenda-files '("~/Nextcloud/org/"
                          "~/Nextcloud/org/journal/"))
 
-;; inspired by DT's config
+;; auto-tangle after saving file
+(after! org
+        (add-hook 'after-save-hook #'org-babel-tangle))
+
+;; Headings Settings (inspired by DT's config)
 (custom-theme-set-faces!
 'doom-one
 '(org-level-5 :inherit outline-3 :height 1.0)
@@ -128,9 +133,32 @@
       org-journal-date-format "%a, %Y-%m-%d"
       org-journal-file-format "%Y-%m-%d.org")
 
+;; set roam directory
 (setq org-roam-directory "~/Nextcloud/org/roam")
 
-;; Markdown settings (inspired by DT's config)
+;; org-pomodoro configuration
+(after! org-pomodoro
+  (setq
+
+        ;; cnfigure timer duration
+        org-pomodoro-length 25
+        org-pomodoro-short-break-length 5
+        org-pomodoro-long-break-length 15
+
+        ;; configure sounds for timeouts
+        org-pomodoro-finished-sound "sounds/pomodo-sound-emacs.mp3"
+        org-pomodoro-short-break-sound "sounds/pomodo-sound-emacs.mp3"
+        org-pomodoro-long-break-sound "sounds/pomodo-sound-emacs.mp3"
+
+        ;; enable sound playback
+        org-pomodoro-finished-sound-p t
+        org-pomodoro-short-break-sound-p t
+        org-pomodoro-long-break-sound-p t))
+
+
+;; ===========================================
+;; Markdown Settings (inspired by DT's config)
+;; ===========================================
 (custom-set-faces
  '(markdown-header-face ((t (:inherit font-lock-function-name-face :weight bold :family "variable-pitch"))))
  '(markdown-header-face-1 ((t (:inherit markdown-header-face :height 1.3))))
@@ -139,10 +167,13 @@
  '(markdown-header-face-4 ((t (:inherit markdown-header-face :height 1.0))))
  '(markdown-header-face-5 ((t (:inherit markdown-header-face :height 1.0)))))
 
-;; Dired (inspired by DT's config)
+;; ========================================
+;; Dired Settings
+;; ========================================
+;; set trash directory
 (setq delete-by-moving-to-trash t
       trash-directory "~/.local/share/Trash/files/")
-
+;; set default programs
 (use-package dired-open
   :config
   (setq dired-open-extensions '(
@@ -162,22 +193,19 @@
                                 ("odp" . "libreoffice")
                                 ("xlsx". "libreoffice"))))
 
+;; ===========
+;; P4 Settings
+;; ===========
 ;; enable p4 syntax support
 (use-package p4-ts-mode)
 
-
+;; ==================
+;; Tabs Configuration
+;; ==================
 ;; Moving between tabs configuration (inspired by Joshuablais)
 (map! :ni "<C-tab>"   #'centaur-tabs-forward
       :ni "<C-iso-lefttab>" #'centaur-tabs-backward)
 
-
-;; ERC Configuration
-(setq erc-server "irc.libera.chat"
-      erc-nick "angel99"    ; Change this!
-      erc-track-shorten-start 8
-      erc-autojoin-channels-alist '(("irc.libera.chat" "#systemcrafters" "#emacs" "#archlinux" "#debian" "#networking" "#technicalrenaissance"))
-      erc-kill-buffer-on-part t
-              erc-auto-query 'bury)
 
 ;; Org Latex Configuration
 ;; (setq org-latex-listings 't)
@@ -239,47 +267,26 @@
                ("\\subsubsection{%s}" . "\\subsubsection*{%s}")
                ("\\paragraph{%s}" . "\\paragraph*{%s}")))
 
-
-;; auto-tangle after saving file
-(after! org
-        (add-hook 'after-save-hook #'org-babel-tangle))
-
 (global-visual-line-mode) ;; wrap text everywhere
 
 (setq avy-all-windows 't) ;; enable avy for all visible windows
 
-;; org-pomodoro configuration
-(after! org-pomodoro
-  (setq
-
-        ;; cnfigure timer duration
-        org-pomodoro-length 25
-        org-pomodoro-short-break-length 5
-        org-pomodoro-long-break-length 15
-
-        ;; configure sounds for timeouts
-        org-pomodoro-finished-sound "sounds/pomodo-sound-emacs.mp3"
-        org-pomodoro-short-break-sound "sounds/pomodo-sound-emacs.mp3"
-        org-pomodoro-long-break-sound "sounds/pomodo-sound-emacs.mp3"
-
-        ;; enable sound playback
-        org-pomodoro-finished-sound-p t
-        org-pomodoro-short-break-sound-p t
-        org-pomodoro-long-break-sound-p t))
-
-;; emms keybindings
-(map! :leader
-       :desc "Emms pause track" "e x" #'emms-pause
-       :desc "Emms play selected file" "e p" #'emms-play-dired)
-
-;; enable centered cursor everywhere
+;; ===============
+;; Centered Cursor
+;; ===============
 ;; (global-centered-cursor-mode)
+;; needs to be fixed
 
-;; calendar
+;; ========
+;; Calendar
+;; ========
 ;; set first day of the week to Monday
 (setq calendar-week-start-day 1)
 
-
+;; =====================================
+;; fontaine setup (switch between fonts)
+;; =====================================
+;; define fonts
 (use-package fontaine
   :demand t
   :config
@@ -288,18 +295,59 @@
     (setq fontaine-presets
         '((writing
             :default-family "Inter"
-            :default-height 160
+            :default-height 165
             :line-spacing 1
             )
             (coding
             :default-family "Iosevka NF"
-            :default-height 160
+            :default-height 165
             :line-spacing 1
             ))))
-
+;; toggle font change
 (map! :leader
       :desc "Toggle fontaine preset" "e f" #'fontaine-toggle-preset) ;; shortcut to switch between different fonts
 
-;; VHDL Mode Settings
+;; =============
+;; Olivetti mode
+;; =============
+(map! :leader
+       :desc "Enable Olivetti Mode" "e o" #'olivetti-mode)
+
+
+;; ==================
+;; VHDL Mode
+;; ==================
 (after! vhdl-mode
   (setq vhdl-compiler "GHDL"))
+
+;; ====================
+;; RSS Reader (elfeed)
+;; ====================
+(require 'elfeed-goodies)
+(elfeed-goodies/setup)
+(setq elfeed-goodies/entry-pane-size 0.5)
+;; keybinding
+(map! :leader
+       :desc "Open elfeed" "e r" #'elfeed)
+
+;; feeds
+(after! elfeed
+    (setq elfeed-feeds
+        '(("https://planet.emacslife.com/atom.xml" blog)
+            ("https://mkaz.blog/rss.xml" blog)
+            ("https://tarneo.fr/posts/index.xml" blog)
+            ("https://notnapoleon.net/index.xml" blog)
+            ("https://gabevenberg.com/index.xml" blog)
+            ("https://port19.xyz/rss.xml" blog)
+            ("https://joshblais.com/index.xml" blog)
+            ("https://theprivacydad.com/feed/" blog)
+            ("https://nic-olas.me/rss.xml" blog)
+            ("https://lukesmith.xyz/rss" blog)
+            ("https://www.ssp.sh/index.xml" blog)
+            ("https://www.dedoimedo.com/rss_feed.xml" blog)
+            ("https://scottnesbitt.net/ossmusings/feed.xml" blog)
+
+            ("https://feeds.bbci.co.uk/news/rss.xml" news)
+            ("https://www.theregister.com/headlines.atom" news)))
+
+    (setq-default elfeed-search-filter "@6-months-ago"))
