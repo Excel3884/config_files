@@ -346,8 +346,10 @@
             ("https://www.ssp.sh/index.xml" blog)
             ("https://www.dedoimedo.com/rss_feed.xml" blog)
             ("https://scottnesbitt.net/ossmusings/feed.xml" blog)
+            ("https://angelos.sh/blog/index.xml" blog)
 
-            ("https://feeds.bbci.co.uk/news/rss.xml" news)
-            ("https://www.theregister.com/headlines.atom" news)))
+            ("https://feeds.bbci.co.uk/news/rss.xml" news top_stories)
+            ("https://feeds.bbci.co.uk/news/technology/rss.xml" news tech)
+            ("https://www.theregister.com/headlines.atom" news tech)))
 
     (setq-default elfeed-search-filter "@6-months-ago"))
