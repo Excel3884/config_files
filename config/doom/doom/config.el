@@ -274,8 +274,12 @@
 ;; ===============
 ;; Centered Cursor
 ;; ===============
-;; (global-centered-cursor-mode)
-;; needs to be fixed
+;; enable everywhere
+(global-centered-cursor-mode)
+;; fix cursor getting stuck after pressing C-u/C-d at the end/beginning of the file
+(after! centered-cursor-mode
+  (put 'evil-scroll-down 'scroll-command nil)
+  (put 'evil-scroll-up   'scroll-command nil))
 
 ;; ========
 ;; Calendar
