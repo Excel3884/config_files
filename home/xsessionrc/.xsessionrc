@@ -1,4 +1,4 @@
-feh --bg-scale /home/angel/Pictures/bridge_river_trees.png &
+feh --bg-scale /home/angel/Pictures/christmas_wallpaper.png &
 dunst &
 setxkbmap -layout us,gr -option 'grp:win_space_toggle' -model pc105 &
 picom &

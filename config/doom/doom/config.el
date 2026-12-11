@@ -341,7 +341,8 @@
 ;; feeds
 (after! elfeed
     (setq elfeed-feeds
-        '(("https://planet.emacslife.com/atom.xml" blog)
+          '(
+            ;; ("https://planet.emacslife.com/atom.xml" blog)
             ("https://mkaz.blog/rss.xml" blog)
             ("https://tarneo.fr/posts/index.xml" blog)
             ("https://notnapoleon.net/index.xml" blog)
@@ -358,6 +359,6 @@
 
             ("https://feeds.bbci.co.uk/news/rss.xml" news top_stories)
             ("https://feeds.bbci.co.uk/news/technology/rss.xml" news tech)
-            ("https://www.theregister.com/headlines.atom" news tech)))
+            ("https://www.theregister.com/?lab_viewport=rss" news tech)))
 
     (setq-default elfeed-search-filter "@6-months-ago"))
