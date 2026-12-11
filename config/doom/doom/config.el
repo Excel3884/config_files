@@ -331,7 +331,8 @@
 ;; ====================
 (require 'elfeed-goodies)
 (elfeed-goodies/setup)
-(setq elfeed-goodies/entry-pane-size 0.5)
+(setq elfeed-goodies/entry-pane-size 0.99)
+(add-hook 'elfeed-show-mode-hook #'olivetti-mode)
 ;; keybindings
 ;; open elfeed
 (map! :leader
