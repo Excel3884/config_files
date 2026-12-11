@@ -1,6 +1,6 @@
 [general]
 import = [
-    "themes/themes/one_dark.toml"
+    "themes/themes/ir-black-soft.toml"
 ]
 
 [font]

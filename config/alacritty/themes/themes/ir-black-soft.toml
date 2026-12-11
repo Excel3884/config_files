@@ -1,0 +1,32 @@
+# Colors (IR Black Soft)
+
+# Default colors
+[colors.primary]
+background = '#121212'
+foreground = '#cfccc3'
+
+[colors.cursor]
+text   = '#121212'
+cursor = '#cfccc3'
+
+# Normal colors
+[colors.normal]
+black   = '#4e4e4e'
+red     = '#d98a82'
+green   = '#a9c98a'
+yellow  = '#d9d9ac'
+blue    = '#92b4d4'
+magenta = '#cc92cb'
+cyan    = '#b4b3d6'
+white   = '#cfccc3'
+
+# Bright colors
+[colors.bright]
+black   = '#73797e'
+red     = '#e4ada8'
+green   = '#c3d9ad'
+yellow  = '#e4e4c5'
+blue    = '#b3cbe1'
+magenta = '#dbb3db'
+cyan    = '#cbcae2'
+white   = '#dfdfdf'

@@ -337,6 +337,7 @@
 ;; open elfeed
 (map! :leader
        :desc "Open elfeed" "e r" #'elfeed)
+;; update feeds
 (map! :leader
       :desc "Update feeds" "r u" #'elfeed-update)
 
