@@ -307,7 +307,9 @@
             :default-height 165
             :line-spacing 1
             ))))
-;; toggle font change
+;; set default font
+(fontaine-set-preset 'coding)
+;; keybinding to toggle font change
 (map! :leader
       :desc "Toggle fontaine preset" "e f" #'fontaine-toggle-preset) ;; shortcut to switch between different fonts
 
