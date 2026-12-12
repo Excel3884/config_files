@@ -207,16 +207,12 @@
        ;;literate
        (default +bindings +smartparens))
 
+;; temporarily disabled harper; makes emacs crash
+;; (with-eval-after-load 'eglot
+;;   (add-to-list 'eglot-server-programs
+;;                '(markdown-mode . ("/home/linuxbrew/.linuxbrew/bin/harper-ls" "--stdio")))
+;;   (add-to-list 'eglot-server-programs
+;;                '(org-mode . ("/home/linuxbrew/.linuxbrew/bin/harper-ls" "--stdio"))))
 
-(with-eval-after-load 'eglot
-  (add-to-list 'eglot-server-programs
-               '(org-mode . ("/home/linuxbrew/.linuxbrew/bin/harper-ls" "--stdio"))))
-
-(with-eval-after-load 'eglot
-  (add-to-list 'eglot-server-programs
-               '(markdown-mode . ("/home/linuxbrew/.linuxbrew/bin/harper-ls" "--stdio")))
-  (add-to-list 'eglot-server-programs
-               '(org-mode . ("/home/linuxbrew/.linuxbrew/bin/harper-ls" "--stdio"))))
-
-(add-hook 'markdown-mode-hook #'eglot-ensure)
-(add-hook 'org-mode-hook #'eglot-ensure)
+;; (add-hook 'markdown-mode-hook #'eglot-ensure)
+;; (add-hook 'org-mode-hook #'eglot-ensure)

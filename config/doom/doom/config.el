@@ -279,7 +279,8 @@
 ;; fix cursor getting stuck after pressing C-u/C-d at the end/beginning of the file
 (after! centered-cursor-mode
   (put 'evil-scroll-down 'scroll-command nil)
-  (put 'evil-scroll-up   'scroll-command nil))
+  (put 'evil-scroll-up   'scroll-command nil)
+  (setq ccm-recenter-at-end-of-file t))
 
 ;; ========
 ;; Calendar
@@ -324,7 +325,10 @@
 ;; VHDL Mode
 ;; ==================
 (after! vhdl-mode
-  (setq vhdl-compiler "GHDL"))
+  (setq vhdl-compiler "GHDL")
+  (setf (nth 2 (assoc "GHDL" vhdl-compiler-alist))
+        "-i --workdir=\\1 --ieee=synopsys -fexplicit --std=08 "))
+
 
 ;; ====================
 ;; RSS Reader (elfeed)
