@@ -193,79 +193,12 @@
                                 ("odp" . "libreoffice")
                                 ("xlsx". "libreoffice"))))
 
-;; ===========
-;; P4 Settings
-;; ===========
-;; enable p4 syntax support
-(use-package p4-ts-mode)
-
 ;; ==================
 ;; Tabs Configuration
 ;; ==================
 ;; Moving between tabs configuration (inspired by Joshuablais)
 (map! :ni "<C-tab>"   #'centaur-tabs-forward
       :ni "<C-iso-lefttab>" #'centaur-tabs-backward)
-
-
-;; Org Latex Configuration
-;; (setq org-latex-listings 't)
-;; (setq org-latex-src-block-backend 'listings)
-;; (with-eval-after-load 'ox-latex
-;; (add-to-list 'org-latex-classes
-;;              '("org-plain-latex"
-;;                "\\documentclass{article}
-;;            [NO-DEFAULT-PACKAGES]
-;;            [PACKAGES]
-;;            [EXTRA]"
-;;                ("\\section{%s}" . "\\section*{%s}")
-;;                ("\\subsection{%s}" . "\\subsection*{%s}")
-;;                ("\\subsubsection{%s}" . "\\subsubsection*{%s}")
-;;                ("\\paragraph{%s}" . "\\paragraph*{%s}")
-;;                ("\\subparagraph{%s}" . "\\subparagraph*{%s}"))))
-;; (setq TeX-engine 'luatex)
-
-;; Latex template by GeneKao on GitHub
-(setq org-latex-pdf-process
-      '("latexmk -pdflatex='pdflatex -interaction nonstopmode' -pdf -bibtex -f %f"))
-
-
-
-(unless (boundp 'org-latex-classes)
-  (setq org-latex-classes nil))
-
-(add-to-list 'org-latex-classes
-             '("article"
-               "\\documentclass[11pt,a4paper]{article}
-\\usepackage[utf8]{inputenc}
-\\usepackage[T1]{fontenc}
-\\usepackage{fixltx2e}
-\\usepackage{graphicx}
-\\usepackage{longtable}
-\\usepackage{float}
-\\usepackage{wrapfig}
-\\usepackage{rotating}
-\\usepackage[normalem]{ulem}
-\\usepackage{amsmath}
-\\usepackage{textcomp}
-\\usepackage{marvosym}
-\\usepackage{wasysym}
-\\usepackage{amssymb}
-\\usepackage{hyperref}
-\\usepackage{mathpazo}
-\\usepackage{color}
-\\usepackage{enumerate}
-\\usepackage{listings} % custom
-\\definecolor{bg}{rgb}{0.95,0.95,0.95}
-\\tolerance=1000
-      [NO-DEFAULT-PACKAGES]
-      [PACKAGES]
-      [EXTRA]
-\\linespread{1.1}
-\\hypersetup{pdfborder=0 0 0}"
-               ("\\section{%s}" . "\\section*{%s}")
-               ("\\subsection{%s}" . "\\subsection*{%s}")
-               ("\\subsubsection{%s}" . "\\subsubsection*{%s}")
-               ("\\paragraph{%s}" . "\\paragraph*{%s}")))
 
 (global-visual-line-mode) ;; wrap text everywhere
 
