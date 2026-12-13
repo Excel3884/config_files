@@ -33,7 +33,7 @@
 ;; available. You can either set `doom-theme' or manually load a theme with the
 ;; `load-theme' function. This is the default:
 ;; (setq doom-theme 'doom-one)
-(setq doom-theme 'doom-ir-black-soft)
+(setq doom-theme 'doom-sourcerer)
 ; (setq doom-theme 'compline)
 
 ;; This determines the style of line numbers in effect. If set to `nil', line
@@ -261,6 +261,8 @@
   (setq vhdl-compiler "GHDL")
   (setf (nth 2 (assoc "GHDL" vhdl-compiler-alist))
         "-i --workdir=\\1 --ieee=synopsys -fexplicit --std=08 "))
+(after! flycheck
+  (setq-default flycheck-ghdl-language-standard "08"))
 
 
 ;; ====================
@@ -300,6 +302,8 @@
 
             ("https://feeds.bbci.co.uk/news/rss.xml" news top_stories)
             ("https://feeds.bbci.co.uk/news/technology/rss.xml" news tech)
-            ("https://www.theregister.com/?lab_viewport=rss" news tech)))
+            ("https://www.theregister.com/?lab_viewport=rss" news tech)
+
+            ("https://aeon.co/feed.rss" essays)))
 
     (setq-default elfeed-search-filter "@6-months-ago"))

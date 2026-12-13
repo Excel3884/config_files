@@ -216,3 +216,4 @@
 
 ;; (add-hook 'markdown-mode-hook #'eglot-ensure)
 ;; (add-hook 'org-mode-hook #'eglot-ensure)
+

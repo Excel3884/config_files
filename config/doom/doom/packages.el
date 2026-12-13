@@ -67,3 +67,6 @@
 (package! olivetti) ;; reading mode
 (package! fontaine) ;; switch between different fonts
 (package! elfeed-goodies) ;; extra features for elfeed (rss reader)
+(package! modus-themes)
+(package! modus-vague
+  :recipe (:host github :repo "paniash/modus-vague"))
