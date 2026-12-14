@@ -1,5 +1,5 @@
 set clipboard=unnamed
-set guifont=JetBrainsMonoNL\ Nerd\ Font\ Mono\ 12
+set guifont=Iosevka\ NF\ 12
 set encoding=utf-8
 
 " Mapping to reload configuration
@@ -65,6 +65,7 @@ Plug 'easymotion/vim-easymotion'
 Plug 'mattn/calendar.vim'
 Plug 'nathanaelkane/vim-indent-guides'
 Plug 'joshdick/onedark.vim'
+Plug 'xero/sourcerer.vim'
 " Plug 'instant-markdown/vim-instant-markdown'
 
 call plug#end()
@@ -85,7 +86,7 @@ let g:syntastic_enable_highlighting = 0
 autocmd FileType python setlocal completeopt-=preview
 
 "theme
-colorscheme onedark
+colorscheme sourcerer
 set background=dark
 
 "disable arrow keys (normal mode)
