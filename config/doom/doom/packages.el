@@ -63,7 +63,7 @@
 (package! p4-ts-mode) ;; p4 syntax highlighting
 ;; (package! p4-16-mode)
 (package! nerd-icons-dired) ;; icons in dired
-(package! centered-cursor-mode) ;; force cursor in the centre of the screen (disabled for now)
+(package! centered-cursor-mode) ;; force cursor in the centre of the screen
 (package! olivetti) ;; reading mode
 (package! fontaine) ;; switch between different fonts
 (package! elfeed-goodies) ;; extra features for elfeed (rss reader)
