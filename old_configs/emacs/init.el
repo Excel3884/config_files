@@ -1,23 +1,11 @@
 (org-babel-load-file (expand-file-name "~/.emacs.d/config.org"))
 
-
-
-
-
-
-
-
-
-
-
-
-
-;;apo tis rythmiseis ths efarmoghs:
-;;org-tempo
-;;font(consolas), theme(monokai-pro)
-;;alla paketa:
+;; from GUI settings:
+;; org-tempo, font(consolas), theme(monokai-pro)
+;; other packages:
 ;;auctex, company-auctex
-;;teleutaio bullet gia org-bullets: ►
+;; last bullet in  org-bullets: ►
+
 (custom-set-variables
  ;; custom-set-variables was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.
