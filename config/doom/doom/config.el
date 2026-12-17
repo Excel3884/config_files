@@ -256,9 +256,13 @@
 ;; VHDL Mode
 ;; ==================
 (after! vhdl-mode
+  ;; set default compiler
   (setq vhdl-compiler "GHDL")
+  ;; add vhdl-2008 support
   (setf (nth 2 (assoc "GHDL" vhdl-compiler-alist))
-        "-i --workdir=\\1 --ieee=synopsys -fexplicit --std=08 "))
+        "-i --workdir=\\1 --ieee=synopsys -fexplicit --std=08 ")
+  ;; prevent comments from being wrapped
+  (setq vhdl-end-comment-column 999))
 (after! flycheck
   (setq-default flycheck-ghdl-language-standard "08"))
 
