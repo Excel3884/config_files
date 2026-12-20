@@ -7,7 +7,7 @@ bind -m vi-insert 'Control-l: clear-screen'
 alias kp='keepassxc-cli'
 
 # alias for termbin
-alias tb='nc termbin.com 9999'
+# alias tb='nc termbin.com 9999' # termbin is out of service; looking for replacements
 
 alias ra='ranger'
 # Make Sure Your Shell Sources the SSH Agent Info

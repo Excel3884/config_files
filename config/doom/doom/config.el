@@ -258,11 +258,12 @@
 (after! vhdl-mode
   ;; set default compiler
   (setq vhdl-compiler "GHDL")
-  ;; add vhdl-2008 support
+  ;; add vhdl-2008 support for compiler
   (setf (nth 2 (assoc "GHDL" vhdl-compiler-alist))
         "-i --workdir=\\1 --ieee=synopsys -fexplicit --std=08 ")
   ;; prevent comments from being wrapped
   (setq vhdl-end-comment-column 999))
+;; add vhdl-2008 support for syntax checker
 (after! flycheck
   (setq-default flycheck-ghdl-language-standard "08"))
 
@@ -305,6 +306,8 @@
             ("https://feeds.bbci.co.uk/news/rss.xml" news top_stories)
             ("https://feeds.bbci.co.uk/news/technology/rss.xml" news tech)
             ("https://www.theregister.com/?lab_viewport=rss" news tech)
+
+            ("https://lwn.net/headlines/rss" news linux)
 
             ("https://aeon.co/feed.rss" essays)))
 
