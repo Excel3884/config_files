@@ -9,7 +9,9 @@ alias kp='keepassxc-cli'
 # alias for termbin
 # alias tb='nc termbin.com 9999' # termbin is out of service; looking for replacements
 
+# alias for ranger
 alias ra='ranger'
+
 # Make Sure Your Shell Sources the SSH Agent Info
 export SSH_AUTH_SOCK=$(find /tmp -type s -name agent.\* 2>/dev/null | head -n 1)
 
@@ -24,7 +26,10 @@ export MANPAGER="vim -M +MANPAGER -"
 # setup environment variable for vivado
 # export XILINXD_LICENSE_FILE=27017@xilinx.licenties.uva.nl
 
+# set TERM variable (fixes ssh sessions)
 export TERM=xterm-256color
+
+# weather on the terminal
 alias weather='curl wttr.in'
 
 # convert jpg to png
@@ -47,6 +52,7 @@ dlp () {
     yt-dlp --yes-playlist --ignore-errors --sleep-interval 30 -o '%(playlist)s/%(title)s.%(ext)s' "$1"
 }
 
+# add doom to PATH
 export PATH="$HOME/.config/emacs/bin:$PATH"
 
 eval $(keychain --eval --quiet 2>/dev/null)
