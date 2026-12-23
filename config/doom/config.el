@@ -241,6 +241,7 @@
             ))))
 ;; set default font
 (fontaine-set-preset 'coding)
+(setq fontaine-preset-history '("coding" "writing")) ;; fixes "wrong type argument stringp nil"
 ;; keybinding to toggle font change
 (map! :leader
       :desc "Toggle fontaine preset" "e f" #'fontaine-toggle-preset) ;; shortcut to switch between different fonts
